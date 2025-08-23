@@ -129,7 +129,7 @@
 
         .question-meta {
             display: flex;
-            justify-content: between;
+            justify-content: space-between;
             align-items: center;
             margin-bottom: 20px;
         }
@@ -422,7 +422,7 @@
             <div class="title">
                 📚 Graad 8 Afrikaans Eksamen
                 <div class="score-indicator">
-                    ⭐ <span id="scoreDisplay">0/0</span>
+                    ⭐ <span id="scoreDisplay">0/50</span>
                 </div>
             </div>
             
@@ -433,7 +433,7 @@
             <div class="section-tabs" id="sectionTabs">
                 <button class="section-tab reading active" onclick="goToSection(0)">📖 Begriplees</button>
                 <button class="section-tab vocabulary" onclick="goToSection(1)">📝 Woordeskat</button>
-                <button class="section-tab grammar" onclick="goToSection(2)">🔧 Taalstrukture</button>
+                <button class="section-tab grammar" onclick="showGrammarSubsections()">🔧 Taalstrukture ▼</button>
             </div>
         </div>
 
@@ -449,7 +449,7 @@
             <div class="question-header">
                 <div class="question-meta">
                     <h2 class="section-title" id="sectionTitle">📖 Begriplees</h2>
-                    <span class="question-counter" id="questionCounter">Vraag 1 van 7</span>
+                    <span class="question-counter" id="questionCounter">Vraag 1 van 10</span>
                 </div>
                 <h3 class="question-title" id="questionTitle">Question will appear here</h3>
             </div>
@@ -487,20 +487,20 @@
             
             <div class="score-display">
                 <div class="score-percentage" id="finalPercentage">85%</div>
-                <div class="score-details">Jou Telling: <span id="finalScore">17/20</span></div>
+                <div class="score-details">Jou Telling: <span id="finalScore">42/50</span></div>
             </div>
 
             <div class="stats-grid">
                 <div class="stat-card correct">
-                    <div class="stat-number correct" id="correctCount">17</div>
+                    <div class="stat-number correct" id="correctCount">42</div>
                     <div>Korrek</div>
                 </div>
                 <div class="stat-card incorrect">
-                    <div class="stat-number incorrect" id="incorrectCount">3</div>
+                    <div class="stat-number incorrect" id="incorrectCount">8</div>
                     <div>Verkeerd</div>
                 </div>
                 <div class="stat-card total">
-                    <div class="stat-number total" id="totalCount">20</div>
+                    <div class="stat-number total" id="totalCount">50</div>
                     <div>Totaal</div>
                 </div>
             </div>
@@ -514,311 +514,214 @@
     </div>
 
     <script>
-        // Question Data
-        const comprehensionText = `**Die Wêreld van Speletjies: Van Buite na Skerm**
+        // Comprehension Text
+        var comprehensionText = 'Die Wêreld van Speletjies: Van Buite na Skerm\n\nTradisionele kinderspeletjies soos "Bok-in-die-hok", "kennetjie", "kat-en-muis" en "vroteier" was eens die hoogtepunt van elke kind se dag. Om buite te speel, het nie net fisiese aktiwiteit aangemoedig nie, maar ook sosiale interaksie en die ontwikkeling van verhoudings. Die klanke van kinders wat buite lag en speel, was deel van die alledaagse lewe. Hierdie speletjies het kinders geleer om in groepe saam te werk en probleme kreatief op te los.\n\nVandag het die prentjie egter verander. Baie kinders van die Z-generasie, gebore ná 2000, is "gemaklik met tegnologie" en spandeer baie tyd "voor die TV vasgenael" met TV-speletjies. Hierdie tegnologiese vooruitgang bied \'n nuwe "geleentheid" vir vermaak en leer. Moderne videospeletjies is dikwels "snaaks en vermaaklik" en kan spelers se "hartsnare tokkel". Hulle bied "ontspanning" en die kans om te "identifiseer" met karakters en storielyne. Ross Garland, \'n vervaardiger van die Spud-flieks, glo dat flieks "eg en realisties" moet wees om tieners te raak met dinge wat hulle "ervaar". Net so probeer moderne speletjies om realistiese ervarings te skep.\n\nHoewel videospeletjies baie voordele inhou, soos die ontwikkeling van "probleemoplossingsvaardighede" en die moontlikheid van "sosiale interaksie" deur aanlynplatforms, is daar ook nadele. Te veel skermtyd kan lei tot \'n "onontwikkelde visuele stelsel" en fisiese agteruitgang. Daar is ook kommer oor aanlyn "mishandeling en boelie" in WhatsApp-groepe, wat ook in die breër aanlyn spelgemeenskap voorkom. Dit is belangrik om "versigtig te wees wat jy doen en sê", want "vir alles is daar \'n gevolg". \'n Mens moet \'n balans vind tussen die digitale wêreld en die "buitelewe".';
 
-Tradisionele kinderspeletjies soos "Bok-in-die-hok", "kennetjie", "kat-en-muis" en "vroteier" was eens die hoogtepunt van elke kind se dag. Om buite te speel, het nie net fisiese aktiwiteit aangemoedig nie, maar ook sosiale interaksie en die ontwikkeling van verhoudings. Die klanke van kinders wat buite lag en speel, was deel van die alledaagse lewe. Hierdie speletjies het kinders geleer om in groepe saam te werk en probleme kreatief op te los.
-
-Vandag het die prentjie egter verander. Baie kinders van die Z-generasie, gebore ná 2000, is "gemaklik met tegnologie" en spandeer baie tyd "voor die TV vasgenael" met TV-speletjies. Hierdie tegnologiese vooruitgang bied 'n nuwe "geleentheid" vir vermaak en leer. Moderne videospeletjies is dikwels "snaaks en vermaaklik" en kan spelers se "hartsnare tokkel". Hulle bied "ontspanning" en die kans om te "identifiseer" met karakters en storielyne. Ross Garland, 'n vervaardiger van die Spud-flieks, glo dat flieks "eg en realisties" moet wees om tieners te raak met dinge wat hulle "ervaar". Net so probeer moderne speletjies om realistiese ervarings te skep.
-
-Hoewel videospeletjies baie voordele inhou, soos die ontwikkeling van "probleemoplossingsvaardighede" en die moontlikheid van "sosiale interaksie" deur aanlynplatforms, is daar ook nadele. Te veel skermtyd kan lei tot 'n "onontwikkelde visuele stelsel" en fisiese agteruitgang. Daar is ook kommer oor aanlyn "mishandeling en boelie" in WhatsApp-groepe, wat ook in die breër aanlyn spelgemeenskap voorkom. Dit is belangrik om "versigtig te wees wat jy doen en sê", want "vir alles is daar 'n gevolg". 'n Mens moet 'n balans vind tussen die digitale wêreld en die "buitelewe".`;
-
-        const sections = [
-            {
-                title: "📖 Begriplees",
-                description: "Lees die artikel en beantwoord die vrae",
-                showText: true,
-                questions: [
-                    {
-                        type: "multiple-choice",
-                        question: "1.1. Noem drie tradisionele kinderspeletjies wat in die teks genoem word.",
-                        options: [
-                            "Verstoppertjie, tou trek, kleilat",
-                            "Bok-in-die-hok, kennetjie, kat-en-muis",
-                            "Sokker, rugby, krieket",
-                            "Video speletjies, TV kyk, rekenaar speletjies"
-                        ],
-                        correct: 1,
-                        explanation: "Die teks noem spesifiek 'Bok-in-die-hok', 'kennetjie' en 'kat-en-muis' as tradisionele kinderspeletjies."
-                    },
-                    {
-                        type: "short-answer",
-                        question: "1.2. Volgens die teks, watter voordeel bied dit vir kinders om buite te speel, afgesien van fisiese aktiwiteit?",
-                        acceptedAnswers: [
-                            "sosiale interaksie en die ontwikkeling van verhoudings",
-                            "sosiale interaksie",
-                            "ontwikkeling van verhoudings",
-                            "samewerking in groepe",
-                            "probleme kreatief oplos"
-                        ],
-                        explanation: "Korrekte antwoorde: sosiale interaksie, ontwikkeling van verhoudings, samewerking in groepe, of kreatiewe probleemoplossing."
-                    },
-                    {
-                        type: "fill-in-blank",
-                        question: "1.3. Watter generasie word in die teks genoem as die een wat 'gemaklik met tegnologie' is?",
-                        acceptedAnswers: ["Z-generasie", "z-generasie"],
-                        explanation: "Die teks verwys na die Z-generasie as die een wat gemaklik is met tegnologie."
-                    },
-                    {
-                        type: "true-false",
-                        question: "1.8. Moderne videospeletjies fokus slegs op vermaak en het geen opvoedkundige waarde nie.",
-                        correct: false,
-                        explanation: "ONWAAR - Die teks sê: 'Hierdie tegnologiese vooruitgang bied 'n nuwe geleentheid vir vermaak en leer.'"
-                    },
-                    {
-                        type: "fill-in-blank",
-                        question: "1.9. Wat is die Engelse woord vir 'geleentheid'?",
-                        acceptedAnswers: ["opportunity"],
-                        explanation: "Die Engelse vertaling van 'geleentheid' is 'opportunity'."
-                    }
-                ]
-            },
-            {
-                title: "📝 Woordeskat",
-                description: "Toets jou kennis van woorde en betekenisse",
-                questions: [
-                    {
-                        type: "multiple-choice",
-                        question: "2.2a. Wat is die antoniem van 'Tradisionele'?",
-                        options: ["Ou", "Moderne", "Gewone", "Bekende"],
-                        correct: 1,
-                        explanation: "Die antoniem (teenoorgestelde) van 'tradisionele' is 'moderne'."
-                    },
-                    {
-                        type: "multiple-choice",
-                        question: "2.4a. Kies die korrekte homofoon: Die (feite/fyte) oor speletjies is interessant.",
-                        options: ["feite", "fyte"],
-                        correct: 0,
-                        explanation: "'Feite' is die korrekte spelling vir 'facts' in Afrikaans."
-                    },
-                    {
-                        type: "multiple-choice",
-                        question: "2.5. Wat beteken die intensiewe vorm 'doodmoeg'?",
-                        options: ["Nie moeg nie", "Baie moeg", "Effens moeg", "Siek"],
-                        correct: 1,
-                        explanation: "'Doodmoeg' is 'n intensiewe vorm wat 'baie moeg' beteken."
-                    },
-                    {
-                        type: "fill-in-blank",
-                        question: "2.6. Skryf die Afrikaanse woord vir 'realistic' neer.",
-                        acceptedAnswers: ["realisties"],
-                        explanation: "Hierdie woord kom direk uit die teks."
-                    }
-                ]
-            },
-            {
-                title: "🔧 Taalstrukture",
-                description: "Oefen jou grammatika en taalreëls",
-                questions: [
-                    {
-                        type: "short-answer",
-                        question: "3.1.1. Skryf in die verlede tyd: 'Kinders speel tradisionele speletjies buite.'",
-                        acceptedAnswers: [
-                            "Kinders het tradisionele speletjies buite gespeel",
-                            "kinders het tradisionele speletjies buite gespeel"
-                        ],
-                        explanation: "Korrekte antwoord: Kinders het tradisionele speletjies buite gespeel."
-                    },
-                    {
-                        type: "fill-in-blank",
-                        question: "3.3.1. Voltooi: goed, beter, _______",
-                        acceptedAnswers: ["beste"],
-                        explanation: "Die oortreffende trap van 'goed' is 'beste'."
-                    },
-                    {
-                        type: "fill-in-blank",
-                        question: "3.6.1. Vul in: Hulle het gesels ____ die nadele van tegnologie.",
-                        acceptedAnswers: ["oor"],
-                        explanation: "'Oor' is die korrekte voorsetsel vir 'gesels oor'."
-                    },
-                    {
-                        type: "fill-in-blank",
-                        question: "3.7.1. Intensiewe vorm van 'baie moeilik':",
-                        acceptedAnswers: ["moordmoeilik"],
-                        explanation: "Intensiewe vorme gebruik woorde soos 'moord-' of 'dood-'."
-                    },
-                    {
-                        type: "short-answer",
-                        question: "3.9. Verbeter die leestekens: 'kyk of jy vir my die son kan vang daar's 'n kamer in die huis waar ons die son kan hang' sê sy",
-                        acceptedAnswers: [
-                            "'Kyk of jy vir my die son kan vang; daar's 'n kamer in die huis waar ons die son kan hang,' sê sy.",
-                            "\"Kyk of jy vir my die son kan vang; daar's 'n kamer in die huis waar ons die son kan hang,\" sê sy."
-                        ],
-                        explanation: "Korrekte antwoord: 'Kyk of jy vir my die son kan vang; daar's 'n kamer in die huis waar ons die son kan hang,' sê sy."
-                    }
-                ]
-            }
+        // All 50 Questions - Complete Exam
+        var allQuestions = [
+            // Reading Comprehension (10 questions)
+            { section: "reading", type: "mc", q: "1.1. Noem drie tradisionele kinderspeletjies wat in die teks genoem word.", opts: ["Verstoppertjie, tou trek, kleilat", "Bok-in-die-hok, kennetjie, kat-en-muis", "Sokker, rugby, krieket", "Video speletjies, TV kyk, rekenaar speletjies"], correct: 1, exp: "Die teks noem spesifiek 'Bok-in-die-hok', 'kennetjie' en 'kat-en-muis' as tradisionele kinderspeletjies." },
+            { section: "reading", type: "sa", q: "1.2. Volgens die teks, watter voordeel bied dit vir kinders om buite te speel, afgesien van fisiese aktiwiteit?", ans: ["sosiale interaksie en die ontwikkeling van verhoudings", "sosiale interaksie", "ontwikkeling van verhoudings", "samewerking in groepe"], exp: "Korrekte antwoorde: sosiale interaksie, ontwikkeling van verhoudings, samewerking in groepe." },
+            { section: "reading", type: "fib", q: "1.3. Watter generasie word in die teks genoem as die een wat 'gemaklik met tegnologie' is?", ans: ["Z-generasie", "z-generasie"], exp: "Die teks verwys na die Z-generasie." },
+            { section: "reading", type: "sa", q: "1.4. Wat beteken dit as speletjies jou 'hartsnare tokkel'?", ans: ["dit raak jou emosies", "dit raak jou emosioneel", "dit raak jou gevoelens"], exp: "Dit beteken dat dit jou emosies raak op 'n manier wat moeilik is om te verduidelik." },
+            { section: "reading", type: "sa", q: "1.5. Noem twee voordele van moderne videospeletjies wat in die teks genoem word.", ans: ["probleemoplossingsvaardighede en sosiale interaksie", "ontwikkeling van probleemoplossingsvaardighede en sosiale interaksie"], exp: "Korrekte antwoorde: ontwikkeling van probleemoplossingsvaardighede EN sosiale interaksie." },
+            { section: "reading", type: "sa", q: "1.6. Noem twee nadele van moderne videospeletjies wat in die teks genoem word.", ans: ["onontwikkelde visuele stelsel en fisiese agteruitgang", "aanlyn mishandeling en boelie"], exp: "Die teks noem onontwikkelde visuele stelsel, fisiese agteruitgang en aanlyn mishandeling/boelie." },
+            { section: "reading", type: "sa", q: "1.7. Verduidelik wat die skrywer bedoel met: 'n Mens moet 'n balans vind tussen die digitale wêreld en die buitelewe.", ans: ["balans tussen skermtyd en buitelugaktiwiteite", "nie net voor skerm sit nie, ook buite speel"], exp: "Die skrywer beklemtoon 'n gesonde balans tussen skermtyd en buitelugaktiwiteite." },
+            { section: "reading", type: "tf", q: "1.8. Moderne videospeletjies fokus slegs op vermaak en het geen opvoedkundige waarde nie.", correct: false, exp: "ONWAAR - Die teks sê: 'Hierdie tegnologiese vooruitgang bied 'n nuwe geleentheid vir vermaak en leer.'" },
+            { section: "reading", type: "fib", q: "1.9. Wat is die Engelse woord vir 'geleentheid'?", ans: ["opportunity"], exp: "Die Engelse vertaling van 'geleentheid' is 'opportunity'." },
+            { section: "reading", type: "sa", q: "1.10. Hoekom is dit belangrik om 'versigtig te wees wat jy doen en sê' in die aanlyn wêreld?", ans: ["want vir alles is daar 'n gevolg", "vir alles is daar 'n gevolg", "alles het gevolge"], exp: "Die teks beklemtoon dat alle aksies gevolge het." },
+            
+            // Vocabulary (8 questions)
+            { section: "vocab", type: "sa", q: "2.1. Gee 'n sinoniem vir elk: a) Speletjies b) Verhoudings", ans: ["aktiwiteite, bande", "spele, bande"], exp: "Sinonieme: Speletjies = aktiwiteite/spele, Verhoudings = bande." },
+            { section: "vocab", type: "mc", q: "2.2a. Wat is die antoniem van 'Tradisionele'?", opts: ["Ou", "Moderne", "Gewone", "Bekende"], correct: 1, exp: "Die antoniem van 'tradisionele' is 'moderne'." },
+            { section: "vocab", type: "mc", q: "2.2b. Wat is die antoniem van 'Voordele'?", opts: ["Nadele", "Gevolge", "Resultate", "Oorsake"], correct: 0, exp: "Die antoniem van 'voordele' is 'nadele'." },
+            { section: "vocab", type: "sa", q: "2.3. Gebruik die homoniem 'vas' in twee sinne om verskillende betekenisse te illustreer.", ans: ["hy is vas aan sy ma se rok. die probleem is vas opgelos"], exp: "'Vas' kan beteken vasgebind/geheg of definitief/sekerlik." },
+            { section: "vocab", type: "mc", q: "2.4a. Kies die korrekte homofoon: Die (feite/fyte) oor speletjies is interessant.", opts: ["feite", "fyte"], correct: 0, exp: "'Feite' is die korrekte spelling." },
+            { section: "vocab", type: "mc", q: "2.4b. Kies die korrekte homofoon: Hy (lei/ly) aan 'n gebrek aan oefening.", opts: ["lei", "ly"], correct: 1, exp: "'Ly' beteken om te sukkel, 'lei' beteken om te rig." },
+            { section: "vocab", type: "mc", q: "2.5. Wat beteken die intensiewe vorm 'doodmoeg'?", opts: ["Nie moeg nie", "Baie moeg", "Effens moeg", "Siek"], correct: 1, exp: "'Doodmoeg' is 'n intensiewe vorm wat 'baie moeg' beteken." },
+            { section: "vocab", type: "fib", q: "2.6. Skryf die Afrikaanse woord vir 'realistic' neer.", ans: ["realisties"], exp: "Hierdie woord kom direk uit die teks." },
+            
+            // 3.1 Tenses (5 questions)
+            { section: "tense", type: "sa", q: "3.1.1. Skryf in die verlede tyd: 'Kinders speel tradisionele speletjies buite.'", ans: ["Kinders het tradisionele speletjies buite gespeel", "kinders het tradisionele speletjies buite gespeel"], exp: "Verlede tyd: het + voltooid deelwoord." },
+            { section: "tense", type: "sa", q: "3.1.2. Skryf in die toekomende tyd: 'Die Z-generasie is gemaklik met tegnologie.'", ans: ["Die Z-generasie sal gemaklik wees met tegnologie", "die Z-generasie sal gemaklik wees met tegnologie"], exp: "Toekomende tyd: sal + infinitief." },
+            { section: "tense", type: "sa", q: "3.1.3. Skryf in die verlede tyd: 'Videospeletjies kan probleemoplossingsvaardighede ontwikkel.'", ans: ["Videospeletjies kon probleemoplossingsvaardighede ontwikkel", "videospeletjies kon probleemoplossingsvaardighede ontwikkel"], exp: "'Kan' word 'kon' in die verlede tyd." },
+            { section: "tense", type: "sa", q: "3.1.4. Skryf in die teenwoordige tyd: 'Aanlynplatforms het sosiale interaksie moontlik gemaak.'", ans: ["Aanlynplatforms maak sosiale interaksie moontlik", "aanlynplatforms maak sosiale interaksie moontlik"], exp: "Teenwoordige tyd gebruik die basis werkwoordvorm." },
+            { section: "tense", type: "sa", q: "3.1.5. Skryf in die verlede tyd: 'Ons sal 'n balans vind tussen skermtyd en buitelugaktiwiteite.'", ans: ["Ons het 'n balans gevind tussen skermtyd en buitelugaktiwiteite", "ons het 'n balans gevind tussen skermtyd en buitelugaktiwiteite"], exp: "Verlede tyd van 'sal vind' is 'het gevind'." },
+            
+            // 3.2 Direct/Indirect Speech (5 questions)
+            { section: "speech", type: "sa", q: "3.2.1. Skryf in indirekte rede: Die onderwyser sê: 'Julle moet versigtig wees met aanlyn speletjies.'", ans: ["Die onderwyser sê dat hulle versigtig moet wees met aanlyn speletjies", "die onderwyser sê dat hulle versigtig moet wees met aanlyn speletjies"], exp: "Indirekte rede gebruik 'dat'." },
+            { section: "speech", type: "sa", q: "3.2.2. Skryf in indirekte rede: 'n Tiener vra: 'Hoekom is daar nadele aan videospeletjies?'", ans: ["'n Tiener vra waarom daar nadele aan videospeletjies is", "n tiener vra waarom daar nadele aan videospeletjies is"], exp: "'Hoekom' word 'waarom' in indirekte rede." },
+            { section: "speech", type: "sa", q: "3.2.3. Skryf in direkte rede: Die ouer het gesê dat kinders buite moet speel.", ans: ["Die ouer het gesê: \"Kinders moet buite speel.\"", "die ouer het gesê: \"kinders moet buite speel.\""], exp: "Direkte rede gebruik aanhalingstekens." },
+            { section: "speech", type: "sa", q: "3.2.4. Skryf in indirekte rede: Ross Garland het gesê: 'Die flieks moet eg en realisties wees.'", ans: ["Ross Garland het gesê dat die flieks eg en realisties moet wees", "ross garland het gesê dat die flieks eg en realisties moet wees"], exp: "Indirekte rede vervang aanhalingstekens met 'dat'." },
+            { section: "speech", type: "sa", q: "3.2.5. Skryf in indirekte rede: 'n Kind roep: 'Eina! Ek het my vinger vasgeknyp!'", ans: ["'n Kind het in pyn uitgeroep dat hy sy vinger vasgeknyp het", "n kind het in pyn uitgeroep dat hy sy vinger vasgeknyp het"], exp: "Emosionele uitroepe word beskryf in indirekte rede." },
+            
+            // 3.3 Degrees of Comparison (5 questions)
+            { section: "comparison", type: "fib", q: "3.3.1. Voltooi: goed, beter, _______", ans: ["beste"], exp: "Die oortreffende trap van 'goed' is 'beste'." },
+            { section: "comparison", type: "fib", q: "3.3.2. Voltooi: snaaks, snaakser, _______", ans: ["snaakste"], exp: "Die oortreffende trap: '-ste'." },
+            { section: "comparison", type: "fib", q: "3.3.3. Voltooi: moeilik, _______, moeilikste", ans: ["moeiliker"], exp: "Die vergrotende trap: '-er'." },
+            { section: "comparison", type: "fib", q: "3.3.4. Voltooi: beskeie, meer beskeie, _______", ans: ["mees beskeie"], exp: "Langer woorde gebruik 'mees'." },
+            { section: "comparison", type: "fib", q: "3.3.5. Voltooi: jonk, _______, jongste", ans: ["jonger"], exp: "Die vergrotende trap van 'jonk' is 'jonger'." },
+            
+            // 3.4 Plurals/Diminutives (5 questions)
+            { section: "plurals", type: "sa", q: "3.4.1. Skryf in die meervoud: Die kind het buite gespeel.", ans: ["Die kinders het buite gespeel", "die kinders het buite gespeel"], exp: "Die meervoud van 'kind' is 'kinders'." },
+            { section: "plurals", type: "sa", q: "3.4.2. Skryf in die meervoud: Die probleem is opgelos.", ans: ["Die probleme is opgelos", "die probleme is opgelos"], exp: "Die meervoud van 'probleem' is 'probleme'." },
+            { section: "plurals", type: "sa", q: "3.4.3. Skryf die verkleinwoord: Die seun het 'n speletjie gekoop.", ans: ["Die seuntjie het 'n speletjietjie gekoop", "die seuntjie het 'n speletjietjie gekoop", "Die seuntjie het 'n speletjie gekoop"], exp: "'Seun' word 'seuntjie'. 'Speletjie' kan 'speletjietjie' word." },
+            { section: "plurals", type: "sa", q: "3.4.4. Skryf in die meervoud: Sy het 'n foto geneem.", ans: ["Sy het foto's geneem", "sy het foto's geneem"], exp: "Die meervoud van 'foto' is 'foto's'." },
+            { section: "plurals", type: "sa", q: "3.4.5. Skryf die verkleinwoord: Die huis is groot.", ans: ["Die huisie is groot", "die huisie is groot"], exp: "Die verkleinwoord van 'huis' is 'huisie'." },
+            
+            // 3.5 Adverbs/Word Order (4 questions)
+            { section: "adverbs", type: "sa", q: "3.5.1. Identifiseer die bywoorde van tyd, wyse en plek: 'Kinders speel soms vrolik in die park.'", ans: ["Tyd: soms, Wyse: vrolik, Plek: in die park", "tyd: soms, wyse: vrolik, plek: in die park"], exp: "Bywoorde beskryf hoe (wyse), wanneer (tyd) en waar (plek)." },
+            { section: "adverbs", type: "sa", q: "3.5.2. Skryf in korrekte woordorde: (Matthew) (baie hard) (leer) (elke dag) (om goeie punte te behaal)", ans: ["Om goeie punte te behaal leer Matthew elke dag baie hard", "om goeie punte te behaal leer Matthew elke dag baie hard"], exp: "Afrikaanse woordorde: doel, werkwoord, onderwerp, tyd, wyse." },
+            { section: "adverbs", type: "sa", q: "3.5.3. Begin met 'soms': Die boelie slaan die seuntjie seer soms op die sportveld.", ans: ["Soms slaan die boelie die seuntjie seer op die sportveld", "soms slaan die boelie die seuntjie seer op die sportveld"], exp: "Wanneer 'n sin met 'n bywoord begin, verander die woordorde." },
+            { section: "adverbs", type: "sa", q: "3.5.4. Vul die korrekte bywoorde in: Die kinders het (__) gedans. Sy stap (__) na die skool toe. Hy het die bal (__) geskop.", ans: ["vreeslik, vinnig, gister"], exp: "Bywoorde: vreeslik (wyse), vinnig (wyse), gister (tyd)." },
+            
+            // 3.6 Prepositions (5 questions)
+            { section: "prepositions", type: "fib", q: "3.6.1. Vul in: Hulle het gesels ____ die nadele van tegnologie.", ans: ["oor"], exp: "'Oor' is die korrekte voorsetsel vir 'gesels oor'." },
+            { section: "prepositions", type: "fib", q: "3.6.2. Vul in: Hy hou ____ videospeletjies.", ans: ["van"], exp: "'Van' is die korrekte voorsetsel vir 'hou van'." },
+            { section: "prepositions", type: "fib", q: "3.6.3. Vul in: Die skool is ____ Grahamstad.", ans: ["in"], exp: "'In' dui op ligging binne 'n plek." },
+            { section: "prepositions", type: "fib", q: "3.6.4. Vul in: Die ouers is trots ____ hul kinders.", ans: ["op"], exp: "'Op' is die korrekte voorsetsel vir 'trots op'." },
+            { section: "prepositions", type: "fib", q: "3.6.5. Vul in: Die bal lê ____ die gras.", ans: ["tussen", "op", "in"], exp: "Moontlike voorsetsels: 'tussen', 'op' of 'in'." },
+            
+            // 3.7 Intensive Forms (5 questions)
+            { section: "intensive", type: "fib", q: "3.7.1. Intensiewe vorm van 'baie moeilik':", ans: ["moordmoeilik"], exp: "Intensiewe vorme gebruik 'moord-' of 'dood-'." },
+            { section: "intensive", type: "fib", q: "3.7.2. Intensiewe vorm van 'baie skoon':", ans: ["silwerskoon"], exp: "'Silwerskoon' is die intensiewe vorm van baie skoon." },
+            { section: "intensive", type: "fib", q: "3.7.3. Intensiewe vorm van 'baie vars':", ans: ["kraakvars"], exp: "'Kraakvars' beteken baie vars." },
+            { section: "intensive", type: "fib", q: "3.7.4. Intensiewe vorm van 'baie rooi':", ans: ["bloedrooi"], exp: "'Bloedrooi' beteken baie rooi." },
+            { section: "intensive", type: "fib", q: "3.7.5. Intensiewe vorm van 'baie bang':", ans: ["doodbang"], exp: "'Doodbang' beteken baie bang." },
+            
+            // 3.8 Homonyms/Homophones (3 questions)
+            { section: "homonyms", type: "fib", q: "3.8.1. Watter woord is 'n homofoon vir 'meid'?", ans: ["myd"], exp: "'Myd' (om te vermy) klink dieselfde as 'meid'." },
+            { section: "homonyms", type: "sa", q: "3.8.2. Gebruik 'lei' en 'ly' korrek in sinne.", ans: ["Die skaapwagter lei die skape. Hy ly aan 'n siekte", "die skaapwagter lei die skape. hy ly aan 'n siekte"], exp: "'Lei' = rig/bestuur. 'Ly' = pyn/sukkel." },
+            { section: "homonyms", type: "sa", q: "3.8.3. Gebruik 'band' as homoniem in twee sinne.", ans: ["Die motor se band is pap. Hulle het 'n musiekband gevorm", "die motor se band is pap. hulle het 'n musiekband gevorm"], exp: "'Band' kan 'n wiel of 'n musiekgroep beteken." },
+            
+            // 3.9 Punctuation (1 question)
+            { section: "punctuation", type: "sa", q: "3.9. Verbeter die leestekens: 'kyk of jy vir my die son kan vang daar's 'n kamer in die huis waar ons die son kan hang' sê sy", ans: ["'Kyk of jy vir my die son kan vang; daar's 'n kamer in die huis waar ons die son kan hang,' sê sy.", "\"Kyk of jy vir my die son kan vang; daar's 'n kamer in die huis waar ons die son kan hang,\" sê sy."], exp: "Korrekte leestekens: Hoofdletter, kommma voor aanhalingsteken, punt aan einde." }
         ];
 
-        // State variables
-        let currentSection = 0;
-        let currentQuestion = 0;
-        let userAnswers = {};
-        let showFeedback = false;
-        let score = 0;
-        let completedSections = [];
+        // Section mapping
+        var sectionMap = {
+            "reading": { title: "📖 Begriplees", color: "reading", showText: true },
+            "vocab": { title: "📝 Woordeskat", color: "vocabulary", showText: false },
+            "tense": { title: "🕐 3.1 Tydsvorme", color: "grammar", showText: false },
+            "speech": { title: "💬 3.2 Direkte/Indirekte Rede", color: "grammar", showText: false },
+            "comparison": { title: "📊 3.3 Trappe van Vergelyking", color: "grammar", showText: false },
+            "plurals": { title: "📝 3.4 Meervoude/Verkleinwoorde", color: "grammar", showText: false },
+            "adverbs": { title: "📍 3.5 Bywoorde/Woordorde", color: "grammar", showText: false },
+            "prepositions": { title: "🔗 3.6 Voorsetsels", color: "grammar", showText: false },
+            "intensive": { title: "💪 3.7 Intensiewe Vorme", color: "grammar", showText: false },
+            "homonyms": { title: "🔄 3.8 Homonieme/Homofone", color: "grammar", showText: false },
+            "punctuation": { title: "✏️ 3.9 Skryf-/Leestekens", color: "grammar", showText: false }
+        };
 
-        // Initialize the app
+        // State
+        var currentQuestionIndex = 0;
+        var userAnswers = {};
+        var showFeedback = false;
+        var score = 0;
+        var showingSubsections = false;
+
+        // Initialize
         function init() {
             updateDisplay();
         }
 
         function updateDisplay() {
-            const section = sections[currentSection];
-            const question = section.questions[currentQuestion];
-            const totalQuestions = sections.reduce((sum, s) => sum + s.questions.length, 0);
+            var currentQ = allQuestions[currentQuestionIndex];
+            var sectionInfo = sectionMap[currentQ.section];
             
             // Update header
-            document.getElementById('scoreDisplay').textContent = `${score}/${totalQuestions}`;
+            document.getElementById('scoreDisplay').textContent = score + '/50';
             updateProgressBar();
-            updateSectionTabs();
             
             // Update question content
-            document.getElementById('sectionTitle').textContent = section.title;
-            document.getElementById('sectionTitle').className = `section-title ${getSectionClass()}`;
-            document.getElementById('questionCounter').textContent = `Vraag ${currentQuestion + 1} van ${section.questions.length}`;
-            document.getElementById('questionTitle').textContent = question.question;
+            document.getElementById('sectionTitle').textContent = sectionInfo.title;
+            document.getElementById('sectionTitle').className = 'section-title ' + sectionInfo.color;
+            document.getElementById('questionCounter').textContent = 'Vraag ' + (currentQuestionIndex + 1) + ' van 50';
+            document.getElementById('questionTitle').textContent = currentQ.q;
             
             // Show/hide comprehension text
-            const comprehensionDiv = document.getElementById('comprehensionText');
-            if (section.showText) {
+            var comprehensionDiv = document.getElementById('comprehensionText');
+            if (sectionInfo.showText) {
                 comprehensionDiv.style.display = 'block';
                 document.getElementById('textContent').innerHTML = formatText(comprehensionText);
             } else {
                 comprehensionDiv.style.display = 'none';
             }
             
-            // Render question
             renderQuestion();
-            
-            // Update navigation
             updateNavigation();
             
-            // Hide feedback
-            document.getElementById('feedback').style.display = 'none';
-            showFeedback = false;
+            if (!showFeedback) {
+                document.getElementById('feedback').style.display = 'none';
+            }
         }
 
         function formatText(text) {
-            return text.split('\n\n').map(paragraph => {
-                return `<p>${paragraph.replace(/\*\*/g, '')}</p>`;
+            return text.split('\n\n').map(function(paragraph) {
+                return '<p>' + paragraph + '</p>';
             }).join('');
         }
 
-        function getSectionClass() {
-            switch(currentSection) {
-                case 0: return 'reading';
-                case 1: return 'vocabulary';
-                case 2: return 'grammar';
-                default: return 'reading';
-            }
-        }
-
         function updateProgressBar() {
-            const totalQuestions = sections.reduce((sum, s) => sum + s.questions.length, 0);
-            const currentPosition = currentSection * sections[currentSection].questions.length + currentQuestion + 1;
-            const percentage = (currentPosition / totalQuestions) * 100;
-            document.getElementById('progressBar').style.width = `${percentage}%`;
-        }
-
-        function updateSectionTabs() {
-            const tabs = document.querySelectorAll('.section-tab');
-            tabs.forEach((tab, index) => {
-                tab.classList.remove('active', 'completed');
-                if (index === currentSection) {
-                    tab.classList.add('active');
-                } else if (completedSections.includes(index)) {
-                    tab.classList.add('completed');
-                }
-            });
+            var percentage = ((currentQuestionIndex + 1) / 50) * 100;
+            document.getElementById('progressBar').style.width = percentage + '%';
         }
 
         function renderQuestion() {
-            const question = sections[currentSection].questions[currentQuestion];
-            const answerArea = document.getElementById('answerArea');
+            var q = allQuestions[currentQuestionIndex];
+            var answerArea = document.getElementById('answerArea');
             
-            switch(question.type) {
-                case 'multiple-choice':
-                    renderMultipleChoice(question);
-                    break;
-                case 'true-false':
-                    renderTrueFalse(question);
-                    break;
-                case 'fill-in-blank':
-                case 'short-answer':
-                    renderTextInput(question);
-                    break;
+            if (q.type === 'mc') {
+                var html = '<div class="answer-options">';
+                for (var i = 0; i < q.opts.length; i++) {
+                    html += '<div class="answer-option" onclick="selectAnswer(' + i + ')" data-index="' + i + '">';
+                    html += '<strong>' + String.fromCharCode(65 + i) + ')</strong> ' + q.opts[i];
+                    html += '</div>';
+                }
+                html += '</div>';
+                answerArea.innerHTML = html;
+            } else if (q.type === 'tf') {
+                answerArea.innerHTML = 
+                    '<div class="answer-options">' +
+                    '<div class="answer-option" onclick="selectAnswer(true)" data-value="true"><strong>Waar</strong></div>' +
+                    '<div class="answer-option" onclick="selectAnswer(false)" data-value="false"><strong>Onwaar</strong></div>' +
+                    '</div>';
+            } else {
+                answerArea.innerHTML = 
+                    '<input type="text" class="text-input" id="textAnswer" placeholder="Tik jou antwoord hier..." oninput="enableSubmit()">' +
+                    '<button class="btn btn-primary" id="submitBtn" onclick="submitTextAnswer()" disabled>Bevestig Antwoord</button>';
             }
         }
 
-        function renderMultipleChoice(question) {
-            const answerArea = document.getElementById('answerArea');
-            answerArea.innerHTML = `
-                <div class="answer-options">
-                    ${question.options.map((option, index) => `
-                        <div class="answer-option" onclick="selectAnswer(${index})" data-index="${index}">
-                            <strong>${String.fromCharCode(65 + index)})</strong> ${option}
-                        </div>
-                    `).join('')}
-                </div>
-            `;
-        }
-
-        function renderTrueFalse(question) {
-            const answerArea = document.getElementById('answerArea');
-            answerArea.innerHTML = `
-                <div class="answer-options">
-                    <div class="answer-option" onclick="selectAnswer(true)" data-value="true">
-                        <strong>Waar</strong>
-                    </div>
-                    <div class="answer-option" onclick="selectAnswer(false)" data-value="false">
-                        <strong>Onwaar</strong>
-                    </div>
-                </div>
-            `;
-        }
-
-        function renderTextInput(question) {
-            const answerArea = document.getElementById('answerArea');
-            answerArea.innerHTML = `
-                <input type="text" class="text-input" id="textAnswer" placeholder="Tik jou antwoord hier..." oninput="enableSubmit()">
-                <button class="btn btn-primary" id="submitBtn" onclick="submitTextAnswer()" disabled>Bevestig Antwoord</button>
-            `;
-        }
-
         function enableSubmit() {
-            const input = document.getElementById('textAnswer');
-            const btn = document.getElementById('submitBtn');
+            var input = document.getElementById('textAnswer');
+            var btn = document.getElementById('submitBtn');
             btn.disabled = !input.value.trim();
         }
 
         function selectAnswer(answer) {
             if (showFeedback) return;
+            userAnswers[currentQuestionIndex] = answer;
             
-            const questionId = `${currentSection}-${currentQuestion}`;
-            userAnswers[questionId] = answer;
-            
-            // Visual feedback for selection
-            document.querySelectorAll('.answer-option').forEach(option => {
+            document.querySelectorAll('.answer-option').forEach(function(option) {
                 option.classList.remove('selected');
             });
             
             if (typeof answer === 'number') {
-                document.querySelector(`[data-index="${answer}"]`).classList.add('selected');
+                document.querySelector('[data-index="' + answer + '"]').classList.add('selected');
             } else {
-                document.querySelector(`[data-value="${answer}"]`).classList.add('selected');
+                document.querySelector('[data-value="' + answer + '"]').classList.add('selected');
             }
             
             handleAnswer(answer);
         }
 
         function submitTextAnswer() {
-            const input = document.getElementById('textAnswer');
-            const answer = input.value.trim();
+            var input = document.getElementById('textAnswer');
+            var answer = input.value.trim();
             if (!answer) return;
             
-            const questionId = `${currentSection}-${currentQuestion}`;
-            userAnswers[questionId] = answer;
+            userAnswers[currentQuestionIndex] = answer;
             input.disabled = true;
             document.getElementById('submitBtn').style.display = 'none';
             
@@ -826,64 +729,66 @@ Hoewel videospeletjies baie voordele inhou, soos die ontwikkeling van "probleemo
         }
 
         function handleAnswer(answer) {
-            const question = sections[currentSection].questions[currentQuestion];
-            const questionId = `${currentSection}-${currentQuestion}`;
+            var q = allQuestions[currentQuestionIndex];
+            var isCorrect = false;
             
-            let isCorrect = false;
-            
-            if (question.type === 'multiple-choice' || question.type === 'true-false') {
-                isCorrect = answer === question.correct;
-            } else if (question.type === 'fill-in-blank' || question.type === 'short-answer') {
-                const userAnswerNormalized = answer.toLowerCase().trim();
-                isCorrect = question.acceptedAnswers.some(acceptedAnswer => 
-                    userAnswerNormalized === acceptedAnswer.toLowerCase().trim()
-                );
+            if (q.type === 'mc' || q.type === 'tf') {
+                isCorrect = answer === q.correct;
+            } else {
+                var userAnswerNorm = answer.toLowerCase().trim();
+                isCorrect = q.ans.some(function(acceptedAnswer) {
+                    return userAnswerNorm === acceptedAnswer.toLowerCase().trim();
+                });
             }
             
-            // Store result
-            userAnswers[`${questionId}_correct`] = isCorrect;
+            userAnswers[currentQuestionIndex + '_correct'] = isCorrect;
             
-            // Update score
-            if (isCorrect && !userAnswers[`${questionId}_scored`]) {
+            if (isCorrect && !userAnswers[currentQuestionIndex + '_scored']) {
                 score++;
-                userAnswers[`${questionId}_scored`] = true;
+                userAnswers[currentQuestionIndex + '_scored'] = true;
             }
             
-            // Show visual feedback for multiple choice
-            if (question.type === 'multiple-choice') {
-                document.querySelectorAll('.answer-option').forEach((option, index) => {
-                    if (index === question.correct) {
-                        option.classList.add('correct');
-                    } else if (index === answer && !isCorrect) {
-                        option.classList.add('incorrect');
-                    }
-                });
-            } else if (question.type === 'true-false') {
-                document.querySelectorAll('.answer-option').forEach(option => {
-                    const value = option.getAttribute('data-value') === 'true';
-                    if (value === question.correct) {
-                        option.classList.add('correct');
-                    } else if (value === answer && !isCorrect) {
-                        option.classList.add('incorrect');
-                    }
-                });
-            }
-            
+            document.getElementById('scoreDisplay').textContent = score + '/50';
             showFeedback = true;
-            displayFeedback(isCorrect, question);
-            updateDisplay();
+            displayFeedback(isCorrect, q);
+            updateNavigation();
         }
 
-        function displayFeedback(isCorrect, question) {
-            const feedback = document.getElementById('feedback');
-            const feedbackHeader = document.getElementById('feedbackHeader');
-            const feedbackIcon = document.getElementById('feedbackIcon');
-            const feedbackText = document.getElementById('feedbackText');
-            const explanation = document.getElementById('explanation');
-            const correctAnswerBox = document.getElementById('correctAnswerBox');
-            const correctAnswer = document.getElementById('correctAnswer');
+        function displayFeedback(isCorrect, q) {
+            var feedback = document.getElementById('feedback');
+            var feedbackHeader = document.getElementById('feedbackHeader');
+            var feedbackIcon = document.getElementById('feedbackIcon');
+            var feedbackText = document.getElementById('feedbackText');
+            var explanation = document.getElementById('explanation');
+            var correctAnswerBox = document.getElementById('correctAnswerBox');
+            var correctAnswer = document.getElementById('correctAnswer');
             
             feedback.style.display = 'block';
+            
+            document.querySelectorAll('.answer-option').forEach(function(option) {
+                option.style.pointerEvents = 'none';
+            });
+            
+            if (q.type === 'mc') {
+                var userAnswer = userAnswers[currentQuestionIndex];
+                document.querySelectorAll('.answer-option').forEach(function(option, index) {
+                    if (index === q.correct) {
+                        option.classList.add('correct');
+                    } else if (index === userAnswer && !isCorrect) {
+                        option.classList.add('incorrect');
+                    }
+                });
+            } else if (q.type === 'tf') {
+                var userAnswer = userAnswers[currentQuestionIndex];
+                document.querySelectorAll('.answer-option').forEach(function(option) {
+                    var value = option.getAttribute('data-value') === 'true';
+                    if (value === q.correct) {
+                        option.classList.add('correct');
+                    } else if (value === userAnswer && !isCorrect) {
+                        option.classList.add('incorrect');
+                    }
+                });
+            }
             
             if (isCorrect) {
                 feedback.className = 'feedback correct';
@@ -898,85 +803,65 @@ Hoewel videospeletjies baie voordele inhou, soos die ontwikkeling van "probleemo
                 feedbackText.textContent = 'Verkeerd!';
                 correctAnswerBox.style.display = 'block';
                 
-                // Show correct answer
-                if (question.acceptedAnswers) {
-                    correctAnswer.textContent = question.acceptedAnswers[0];
-                } else if (question.type === 'multiple-choice') {
-                    correctAnswer.textContent = question.options[question.correct];
-                } else if (question.type === 'true-false') {
-                    correctAnswer.textContent = question.correct ? 'Waar' : 'Onwaar';
+                if (q.ans) {
+                    correctAnswer.textContent = q.ans[0];
+                } else if (q.type === 'mc') {
+                    correctAnswer.textContent = q.opts[q.correct];
+                } else if (q.type === 'tf') {
+                    correctAnswer.textContent = q.correct ? 'Waar' : 'Onwaar';
                 }
             }
             
-            explanation.textContent = question.explanation;
+            explanation.textContent = q.exp;
             document.getElementById('nextBtn').style.display = 'block';
         }
 
         function updateNavigation() {
-            const prevBtn = document.getElementById('prevBtn');
-            const nextBtn = document.getElementById('nextBtn');
+            var prevBtn = document.getElementById('prevBtn');
+            var nextBtn = document.getElementById('nextBtn');
             
-            prevBtn.disabled = currentSection === 0 && currentQuestion === 0;
+            prevBtn.disabled = currentQuestionIndex === 0;
             
             if (showFeedback) {
                 nextBtn.style.display = 'block';
-                const isLastQuestion = currentSection === sections.length - 1 && 
-                                     currentQuestion === sections[currentSection].questions.length - 1;
-                nextBtn.textContent = isLastQuestion ? 'Voltooi' : 'Volgende →';
+                nextBtn.textContent = currentQuestionIndex === 49 ? 'Voltooi' : 'Volgende →';
             } else {
                 nextBtn.style.display = 'none';
             }
         }
 
         function nextQuestion() {
-            if (currentQuestion < sections[currentSection].questions.length - 1) {
-                currentQuestion++;
-            } else if (currentSection < sections.length - 1) {
-                if (!completedSections.includes(currentSection)) {
-                    completedSections.push(currentSection);
-                }
-                currentSection++;
-                currentQuestion = 0;
+            if (currentQuestionIndex < 49) {
+                currentQuestionIndex++;
+                showFeedback = false;
+                updateDisplay();
             } else {
                 showResults();
-                return;
             }
-            
-            updateDisplay();
         }
 
         function previousQuestion() {
-            if (currentQuestion > 0) {
-                currentQuestion--;
-            } else if (currentSection > 0) {
-                currentSection--;
-                currentQuestion = sections[currentSection].questions.length - 1;
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showFeedback = false;
+                updateDisplay();
             }
-            
-            updateDisplay();
-        }
-
-        function goToSection(sectionIndex) {
-            currentSection = sectionIndex;
-            currentQuestion = 0;
-            updateDisplay();
         }
 
         function showResults() {
-            const totalQuestions = sections.reduce((sum, s) => sum + s.questions.length, 0);
-            const percentage = Math.round((score / totalQuestions) * 100);
+            var percentage = Math.round((score / 50) * 100);
             
             document.getElementById('header').style.display = 'none';
             document.getElementById('questionCard').style.display = 'none';
             document.getElementById('resultsScreen').style.display = 'block';
             
-            document.getElementById('finalPercentage').textContent = `${percentage}%`;
-            document.getElementById('finalScore').textContent = `${score}/${totalQuestions}`;
+            document.getElementById('finalPercentage').textContent = percentage + '%';
+            document.getElementById('finalScore').textContent = score + '/50';
             document.getElementById('correctCount').textContent = score;
-            document.getElementById('incorrectCount').textContent = totalQuestions - score;
-            document.getElementById('totalCount').textContent = totalQuestions;
+            document.getElementById('incorrectCount').textContent = (50 - score);
+            document.getElementById('totalCount').textContent = '50';
             
-            const encouragement = document.getElementById('encouragementMessage');
+            var encouragement = document.getElementById('encouragementMessage');
             if (percentage >= 80) {
                 encouragement.textContent = '⭐ Uitstekend! Jy het baie goed gedoen! ⭐';
                 encouragement.className = 'encouragement excellent';
@@ -990,21 +875,84 @@ Hoewel videospeletjies baie voordele inhou, soos die ontwikkeling van "probleemo
         }
 
         function resetQuiz() {
-            currentSection = 0;
-            currentQuestion = 0;
+            currentQuestionIndex = 0;
             userAnswers = {};
             showFeedback = false;
             score = 0;
-            completedSections = [];
+            showingSubsections = false;
             
             document.getElementById('header').style.display = 'block';
             document.getElementById('questionCard').style.display = 'block';
             document.getElementById('resultsScreen').style.display = 'none';
             
+            hideSubsections();
             updateDisplay();
         }
 
-        // Initialize the app when page loads
+        // Subsection Navigation
+        function showGrammarSubsections() {
+            if (showingSubsections) {
+                hideSubsections();
+                return;
+            }
+            showingSubsections = true;
+            
+            var sectionTabs = document.getElementById('sectionTabs');
+            sectionTabs.innerHTML = 
+                '<button class="section-tab reading" onclick="goToSection(0)">📖 Begriplees</button>' +
+                '<button class="section-tab vocabulary" onclick="goToSection(1)">📝 Woordeskat</button>' +
+                '<button class="section-tab grammar active" onclick="hideSubsections()">🔧 Taalstrukture ▲</button>' +
+                '<button class="section-tab grammar" style="margin-left:20px;font-size:0.9em" onclick="goToSubsection(\'tense\')">🕐 Tydsvorme</button>' +
+                '<button class="section-tab grammar" style="margin-left:20px;font-size:0.9em" onclick="goToSubsection(\'speech\')">💬 Direkte/Indirekte</button>' +
+                '<button class="section-tab grammar" style="margin-left:20px;font-size:0.9em" onclick="goToSubsection(\'comparison\')">📊 Vergelyking</button>' +
+                '<button class="section-tab grammar" style="margin-left:20px;font-size:0.9em" onclick="goToSubsection(\'plurals\')">📝 Meervoude</button>' +
+                '<button class="section-tab grammar" style="margin-left:20px;font-size:0.9em" onclick="goToSubsection(\'adverbs\')">📍 Bywoorde</button>' +
+                '<button class="section-tab grammar" style="margin-left:20px;font-size:0.9em" onclick="goToSubsection(\'prepositions\')">🔗 Voorsetsels</button>' +
+                '<button class="section-tab grammar" style="margin-left:20px;font-size:0.9em" onclick="goToSubsection(\'intensive\')">💪 Intensief</button>' +
+                '<button class="section-tab grammar" style="margin-left:20px;font-size:0.9em" onclick="goToSubsection(\'homonyms\')">🔄 Homonieme</button>' +
+                '<button class="section-tab grammar" style="margin-left:20px;font-size:0.9em" onclick="goToSubsection(\'punctuation\')">✏️ Leestekens</button>';
+        }
+
+        function hideSubsections() {
+            showingSubsections = false;
+            var sectionTabs = document.getElementById('sectionTabs');
+            sectionTabs.innerHTML = 
+                '<button class="section-tab reading" onclick="goToSection(0)">📖 Begriplees</button>' +
+                '<button class="section-tab vocabulary" onclick="goToSection(1)">📝 Woordeskat</button>' +
+                '<button class="section-tab grammar" onclick="showGrammarSubsections()">🔧 Taalstrukture ▼</button>';
+        }
+
+        function goToSection(sectionType) {
+            hideSubsections();
+            if (sectionType === 0) {
+                currentQuestionIndex = 0; // Reading starts at 0
+            } else if (sectionType === 1) {
+                currentQuestionIndex = 10; // Vocabulary starts at 10
+            }
+            showFeedback = false;
+            updateDisplay();
+        }
+
+        function goToSubsection(subsectionType) {
+            var startIndex = 0;
+            switch(subsectionType) {
+                case 'tense': startIndex = 18; break;
+                case 'speech': startIndex = 23; break;
+                case 'comparison': startIndex = 28; break;
+                case 'plurals': startIndex = 33; break;
+                case 'adverbs': startIndex = 38; break;
+                case 'prepositions': startIndex = 42; break;
+                case 'intensive': startIndex = 47; break;
+                case 'homonyms': startIndex = 52; break;
+                case 'punctuation': startIndex = 55; break;
+            }
+            
+            currentQuestionIndex = Math.min(startIndex, 49);
+            showFeedback = false;
+            updateDisplay();
+        }
+
+        // Initialize app
         window.onload = init;
     </script>
 </body>
